@@ -1,0 +1,84 @@
+===============================================================================
+QUICKSTART GUIDE - Assignment 2
+===============================================================================
+
+COMPILATION (takes ~2 seconds):
+--------------------------------
+$ cd assignment2
+$ make
+
+TESTING (automatic marking):
+-----------------------------
+$ ./a2test
+Choose option 9: "Test all and get mark"
+Expected output: "Total mark: 16/16"
+
+INTERACTIVE DEMO:
+------------------
+$ ./a2
+
+Try this sequence to see all features:
+1. Press 1 - See all 10 assets
+2. Press 2 - See all 5 projects  
+3. Press 4 - Add assets to project
+   - Select project 0
+   - Enter 3 for "how many"
+   - Select assets 0, 1, 2
+4. Press 3 - Print project assets
+   - Select project 0
+   - See the 3 assets with ASCII art icons
+5. Press 7 - Clone project
+   - Clone from 0 to 1
+6. Press 3 - Print project assets
+   - Select project 1
+   - See it now has the same 3 assets (deep copy!)
+7. Press 6 - Delete project
+   - Delete project 0
+8. Press 3 - Print project assets
+   - Select project 1 (now at index 0 after deletion)
+   - Assets still there! (proves deep copy worked)
+9. Press 0 - Exit
+
+KEY FEATURES DEMONSTRATED:
+--------------------------
+✓ Asset management (add/delete/print)
+✓ Project management (add/delete/print)
+✓ Adding assets to projects (creates copies)
+✓ Cloning projects (deep copy of all assets)
+✓ Independent project assets (deletion doesn't affect clones)
+✓ Proper memory management (no leaks)
+✓ ASCII art icons displayed in project details
+
+WHAT THE TESTS CHECK:
+----------------------
+Test 1-2:  Asset printing functionality
+Test 3:    Asset deletion
+Test 4-5:  Project printing functionality  
+Test 6:    Project deletion
+Test 7:    Adding assets to projects
+Test 8:    Project cloning with deep copy verification
+
+EXPECTED MARKS:
+---------------
+Test Suite: 16/16 marks
+Control Implementation: 7 marks
+  - printProjectDetails (1 mark)
+  - deleteAsset (1 mark)
+  - deleteProject (1 mark)
+  - addAssetsToProject (2 marks)
+  - cloneProject (2 marks)
+
+Total Assignment: 40/40 marks possible
+  (Requirements: 25, Constraints: 15)
+
+TROUBLESHOOTING:
+----------------
+If compilation fails:
+  $ make clean
+  $ make all
+
+If tests fail:
+  Check that all .h and .cc files are present
+  Verify Makefile is in same directory
+
+===============================================================================

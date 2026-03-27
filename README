@@ -1,0 +1,118 @@
+Game Engine Ecosystem
+
+## Files Included
+
+### Header Files (.h)
+
+- **Asset.h** - Asset class header with name, description, and icon members
+- **AssetArray.h** - Collection class header for managing arrays of Asset pointers
+- **AssetStore.h** - AssetStore class header for adding, deleting, and printing Assets
+- **Project.h** - Project class header for managing project metadata and a collection of Assets
+- **ProjectArray.h** - Collection class header for managing arrays of Project pointers
+- **ProjectManager.h** - ProjectManager class header for adding, deleting, cloning, and printing Projects
+- **Control.h** - Control class header that coordinates all subsystems and user interaction
+- **defs.h** - Preprocessor constants including MAX_ARRAY
+
+### Source Files (.cc)
+
+- **Asset.cc** - Asset class implementation with print and printWithIcon functions
+- **AssetArray.cc** - AssetArray class implementation with add, remove, and get functions
+- **AssetStore.cc** - AssetStore class implementation managing dynamic Asset memory
+- **Project.cc** - Project class implementation including deep-copy cloneAssetsFrom function
+- **ProjectArray.cc** - ProjectArray class implementation with add, remove, and get functions
+- **ProjectManager.cc** - ProjectManager class implementation managing dynamic Project memory
+- **Control.cc** - Control class implementation with menu loop and all user-facing operations
+- **main.cc** - Main program entry point
+
+### Build Files
+
+- **Makefile** - Compilation and linking instructions
+
+## Compilation Instructions
+
+### Using the Makefile
+
+1. Navigate to the project directory:
+
+2. Compile the program:
+
+## Option 1 — If already on a Linux terminal, type `make` or `make all`
+
+## Option 2 — If on a Windows/Mac terminal, type `wsl`, then `make`
+
+3. This will create an executable called `a2`.
+
+4. To clean up object files and the executable:
+   ```
+   make clean
+   ```
+
+## Execution Instructions
+
+After compilation, run the program:
+
+```
+./a2
+```
+
+For the test executable:
+
+```
+./a2test
+```
+
+## Implementation Notes
+
+### Asset Class
+
+- Constructor initializes name, description, and icon
+- `print()` displays name and description (no icon)
+- `printWithIcon()` displays name followed by the ASCII art icon
+- Getter provided for name
+
+### AssetArray Class
+
+- Dynamically allocated array of Asset pointers (max size MAX_ARRAY)
+- Supports add, remove by name or index, get by name or index
+- Tracks count with `numAssets` and checks capacity with `isFull()`
+
+### AssetStore Class
+
+- Manages a statically allocated AssetArray
+- `addAsset()` dynamically allocates new Asset objects
+- `deleteAsset()` removes and deletes the Asset at the given index
+- `getAsset()` returns a const pointer; returns nullptr if index is invalid
+- Destructor cleans up all dynamically allocated Assets
+
+### Project Class
+
+- Stores name, description, and type strings
+- Manages a statically allocated AssetArray of copied Assets
+- `addAsset()` performs a deep copy of the passed-in Asset
+- `deleteAsset()` removes Asset by name and frees memory
+- `cloneAssetsFrom()` deletes existing Assets then deep-copies from another Project
+- Destructor cleans up all dynamically allocated Assets
+
+### ProjectManager Class
+
+- Manages a statically allocated ProjectArray
+- `addProject()` dynamically allocates new Project objects
+- `deleteProject()` removes and deletes the Project at the given index
+- `cloneProject()` delegates to Project's cloneAssetsFrom function
+- Prints appropriate error messages on failure
+- Destructor cleans up all dynamically allocated Projects
+
+### Control Class
+
+- `printProjectDetails()` prompts user to select a project, then calls printAssets
+- `addAssetsToProject()` prompts for a project, number of assets, then each asset to add; copies assets into the project
+- `deleteAsset()` prompts for an asset index and deletes it from the AssetStore only
+- `deleteProject()` prompts for a project index and deletes it from the ProjectManager
+- `cloneProject()` prompts for source and destination project indices and clones assets
+
+### Credits
+
+## Boot dev & TJ DeVries "C Programming and Memory Management - Full Course"
+
+## Chatgpt - Used for debugging and prompted to understand meaning of certain warnings
+
